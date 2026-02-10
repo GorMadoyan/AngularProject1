@@ -1,1 +1,58 @@
-<p>hello</p>
+<main class="role-management">
+  <h1>Admin role setup</h1>
+  <p class="intro">
+    Choose whether this admin should manage the platform or only have a manager role.
+  </p>
+
+  <div class="form-row">
+    <label for="adminName">Admin name</label>
+    <input
+      id="adminName"
+      type="text"
+      name="adminName"
+      [(ngModel)]="adminName"
+      placeholder="Optional"
+    />
+  </div>
+
+  <fieldset class="access-options">
+    <legend>Access level</legend>
+
+    <label class="option-card" *ngFor="let option of accessOptions">
+      <input
+        type="radio"
+        name="adminAccessLevel"
+        [value]="option.value"
+        [(ngModel)]="selectedAccessLevel"
+      />
+
+      <span class="option-content">
+        <strong>{{ option.label }}</strong>
+        <span class="description">{{ option.description }}</span>
+      </span>
+    </label>
+  </fieldset>
+
+  <section class="preview" aria-live="polite">
+    <h2>Current permission preview</h2>
+    <ul>
+      <li *ngFor="let permission of selectedOption.permissions">{{ permission }}</li>
+    </ul>
+
+    <ng-container *ngIf="selectedOption.restrictedActions.length > 0">
+      <h3>Restricted actions</h3>
+      <ul>
+        <li *ngFor="let action of selectedOption.restrictedActions">{{ action }}</li>
+      </ul>
+    </ng-container>
+  </section>
+
+  <button type="button" (click)="saveConfiguration()">
+    Save configuration
+  </button>
+
+  <section class="saved-result" *ngIf="savedConfiguration as config">
+    <h2>Saved</h2>
+    <p>{{ config.adminName }} is configured as: <strong>{{ config.accessLabel }}</strong>.</p>
+  </section>
+</main>
